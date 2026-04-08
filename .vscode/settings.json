@@ -1,0 +1,32 @@
+{
+  // Disable VS Code's built-in CSS/SCSS validators — they don't understand
+  // Tailwind directives like @apply, @layer, @tailwind, @theme, etc.
+  // The Tailwind IntelliSense extension handles validation instead.
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+
+  // Tell the CSS language server which custom at-rules are valid
+  // so it stops flagging @tailwind / @apply / @layer as "unknown".
+  "css.customData": [".vscode/tailwind.css-data.json"],
+
+  // Use Tailwind CSS IntelliSense for CSS files in this project
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+
+  // Associate all CSS in this project with Tailwind for IntelliSense
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+
+  // Tailwind IntelliSense: show completions in @apply
+  "tailwindCSS.includeLanguages": {
+    "plaintext": "html",
+    "css": "css"
+  },
+
+  // Suppress the vendorPrefix lint rule for -webkit-line-clamp
+  // (still widely needed; the standard property has limited support)
+  "css.lint.vendorPrefix": "ignore"
+}
