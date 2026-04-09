@@ -65,12 +65,6 @@ const Contact = () => {
               <p>+91 90000 00000</p>
             </div>
           </div>
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-6 text-sm text-slate-300">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Availability</p>
-            <p className="mt-3">
-              We are accepting new engagements for Q2. Discovery workshops can start within 7 days.
-            </p>
-          </div>
           <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Map</p>
             <div className="mt-4 flex h-40 items-center justify-center rounded-2xl border border-dashed border-slate-700 text-xs uppercase tracking-[0.2em] text-slate-500">

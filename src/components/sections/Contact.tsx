@@ -287,15 +287,7 @@ export default function Contact() {
             ))}
 
             {/* Availability */}
-            <div className="p-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.05]">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <p className="text-xs font-bold text-emerald-400 uppercase tracking-[0.1em]">Currently Available</p>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                We have bandwidth for 2–3 new projects this quarter. Don't wait — let's talk about yours.
-              </p>
-            </div>
+          
 
             {/* Social links */}
             <div className="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.03]">
