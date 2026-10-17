@@ -14,7 +14,7 @@ const testimonials = [
   },
   {
     quote:
-      "We evaluated 12 agencies before choosing Qodeways. The difference was the calibre of their senior team and their transparency. They flagged risks before they became problems and delivered a platform that scaled to 200K users without breaking a sweat.",
+      "We evaluated 12 agencies before choosing Qodeways. The difference was the caliber of their senior team and their transparency. They flagged risks before they became problems and delivered a platform that unified all 12 of our carriers without breaking a sweat.",
     name: 'Marcus Williams',
     role: 'CTO',
     company: 'LogiTrack Systems',

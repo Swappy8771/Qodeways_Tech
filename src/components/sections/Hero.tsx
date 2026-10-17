@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const fadeUp = (delay = 0) => ({
@@ -191,8 +192,8 @@ export default function Hero() {
 
             {/* CTAs */}
             <motion.div {...fadeUp(0.4)} className="mt-8 flex flex-wrap gap-3">
-              <button
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              <Link
+                to="/contact"
                 className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-display font-bold text-sm text-white overflow-hidden transition-transform hover:scale-[1.03] active:scale-[0.97]"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-[#5e17eb] to-[#8439f6] transition-all duration-300 group-hover:from-[#8439f6] group-hover:to-[#e311e4]" />
@@ -200,9 +201,10 @@ export default function Hero() {
                 <svg className="relative w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4-4 4M3 12h18" />
                 </svg>
-              </button>
+              </Link>
 
               <button
+                type="button"
                 onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-display font-bold text-sm text-slate-300 border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all duration-200"
               >

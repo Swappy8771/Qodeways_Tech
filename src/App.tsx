@@ -2,7 +2,7 @@ import AppRoutes from './router';
 
 /**
  * App root — routing only.
- * Each page manages its own layout (Navbar, Footer, background).
+ * Shared layout (Navbar, Footer, WhatsApp) lives in components/layout/SiteLayout.
  */
 const App = () => <AppRoutes />;
 

@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-const services = [
+export const services = [
   {
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -162,12 +163,15 @@ export default function Services() {
               </p>
 
               {/* Arrow */}
-              <div className="relative mt-4 flex items-center gap-1 text-xs font-semibold text-slate-600 group-hover:text-[#a57af3] transition-all duration-200 group-hover:gap-2">
+              <Link
+                to="/services#service-details"
+                className="relative mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-[#a57af3] transition-all duration-200 group-hover:gap-2"
+              >
                 Learn more
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4-4 4M3 12h18" />
                 </svg>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </motion.div>

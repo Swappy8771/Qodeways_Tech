@@ -28,7 +28,7 @@ const features = [
       </svg>
     ),
     title: 'Secure Systems',
-    description: 'Security-first engineering: OWASP compliance, penetration testing, SOC2-ready infrastructure.',
+    description: 'Security-first engineering: OWASP compliance, penetration testing, SOC 2-ready infrastructure.',
     gradient: 'from-[#e311e4] to-[#5e17eb]',
   },
   {

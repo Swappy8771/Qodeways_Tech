@@ -1,5 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
+import { site, socialLinks, whatsappUrl } from '../../config/site';
+import { trackEvent } from '../../app/analytics';
+
+/** Optional form backend (e.g. Formspree). Without it, the form opens the visitor's email app. */
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
 
 type FormState = { name: string; email: string; company: string; message: string };
 type Errors    = Partial<FormState>;
@@ -22,10 +27,7 @@ const contactInfo = [
       </svg>
     ),
     label: 'Email Us',
-    lines: [
-      { text: 'info@qodeways.com',  href: 'mailto:info@qodeways.com' },
-      { text: 'sales@qodeways.com', href: 'mailto:sales@qodeways.com' },
-    ],
+    lines: site.emails.map((email) => ({ text: email, href: `mailto:${email}` })),
     gradient: 'from-[#5e17eb] to-[#8439f6]',
   },
   {
@@ -35,9 +37,7 @@ const contactInfo = [
       </svg>
     ),
     label: 'Call Us',
-    lines: [
-      { text: '+91 739 7959 142', href: 'tel:+917397959142' },
-    ],
+    lines: [{ text: site.phone.display, href: `tel:${site.phone.tel}` }],
     gradient: 'from-[#8439f6] to-[#e311e4]',
   },
   {
@@ -48,10 +48,7 @@ const contactInfo = [
       </svg>
     ),
     label: 'Our Office',
-    lines: [
-      { text: 'Pimpri-Chinchwad, Pune', href: null },
-      { text: 'Maharashtra, India', href: null },
-    ],
+    lines: site.address.map((text) => ({ text, href: null })),
     gradient: 'from-[#5cacd4] to-[#31c8fc]',
   },
   {
@@ -61,28 +58,29 @@ const contactInfo = [
       </svg>
     ),
     label: 'Work Hours',
-    lines: [
-      { text: 'Mon – Fri: 9:00 – 19:00', href: null },
-      { text: 'Saturday: 9:00 – 16:00',  href: null },
-    ],
+    lines: site.hours.map((text) => ({ text, href: null })),
     gradient: 'from-[#31c8fc] to-[#5cacd4]',
   },
 ];
 
 const Field = ({
   label,
+  htmlFor,
   error,
   children,
 }: {
   label: string;
+  htmlFor: string;
   error?: string;
   children: React.ReactNode;
 }) => (
   <div className="flex flex-col gap-1.5">
-    <label className="text-xs font-semibold text-slate-400 uppercase tracking-[0.1em]">{label}</label>
+    <label htmlFor={htmlFor} className="text-xs font-semibold text-slate-400 uppercase tracking-[0.1em]">{label}</label>
     {children}
     {error && (
       <motion.p
+        id={`${htmlFor}-error`}
+        role="alert"
         initial={{ opacity: 0, y: -4 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-xs text-rose-400"
@@ -94,16 +92,18 @@ const Field = ({
 );
 
 const inputCls = (err?: string) =>
-  `w-full px-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder:text-slate-600 outline-none transition-all duration-200 focus:bg-white/[0.06] ${
+  `w-full px-4 py-3 rounded-xl bg-white/[0.04] border text-base sm:text-sm text-white placeholder:text-slate-600 outline-none transition-all duration-200 focus:bg-white/[0.06] ${
     err
       ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
       : 'border-white/[0.08] focus:border-[#5e17eb]/60 focus:ring-2 focus:ring-[#5e17eb]/20'
   }`;
 
-export default function Contact() {
-  const [form,     setForm]    = useState<FormState>({ name: '', email: '', company: '', message: '' });
+const emptyForm: FormState = { name: '', email: '', company: '', message: '' };
+
+export default function Contact({ showHeader = true }: { showHeader?: boolean }) {
+  const [form,     setForm]    = useState<FormState>(emptyForm);
   const [errors,   setErrors]  = useState<Errors>({});
-  const [status,   setStatus]  = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [status,   setStatus]  = useState<'idle' | 'sending' | 'sent' | 'mailto' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -111,17 +111,35 @@ export default function Contact() {
     if (errors[name as keyof FormState]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const errs = validate(form);
     if (Object.keys(errs).length) { setErrors(errs); return; }
+    trackEvent('generate_lead', { method: CONTACT_ENDPOINT ? 'form' : 'email_app' });
+
+    if (!CONTACT_ENDPOINT) {
+      const subject = `Project enquiry from ${form.name}${form.company ? ` (${form.company})` : ''}`;
+      const body = `${form.message}\n\n— ${form.name}\n${form.email}${form.company ? `\n${form.company}` : ''}`;
+      window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus('mailto');
+      return;
+    }
+
     setStatus('sending');
-    // Simulate async send
-    setTimeout(() => setStatus('sent'), 1800);
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
+      });
+      setStatus(res.ok ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
-    <section id="contact" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="contact" className={`relative overflow-hidden ${showHeader ? 'py-24 lg:py-32' : 'pb-24 lg:pb-32'}`}>
       {/* Background */}
       <div className="absolute inset-0 bg-[#070511]">
         <div className="absolute top-0 left-0 w-[50%] h-[50%] bg-[#5e17eb]/[0.07] blur-3xl rounded-full" />
@@ -130,6 +148,7 @@ export default function Contact() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
+        {showHeader && (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -151,6 +170,7 @@ export default function Contact() {
             Tell us about your project. We respond within one business day.
           </p>
         </motion.div>
+        )}
 
         <div className="grid lg:grid-cols-5 gap-8">
           {/* ── Form ── */}
@@ -162,7 +182,7 @@ export default function Contact() {
             className="lg:col-span-3"
           >
             <div className="relative rounded-3xl border border-white/[0.08] bg-white/[0.03] p-7 sm:p-9">
-              {status === 'sent' ? (
+              {status === 'sent' || status === 'mailto' ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -173,12 +193,17 @@ export default function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-white mb-2">Message Sent!</h3>
+                  <h3 className="font-display font-bold text-2xl text-white mb-2">
+                    {status === 'sent' ? 'Message Sent!' : 'Almost there!'}
+                  </h3>
                   <p className="text-slate-400 max-w-sm">
-                    Thanks for reaching out. Our team will get back to you within one business day.
+                    {status === 'sent'
+                      ? 'Thanks for reaching out. Our team will get back to you within one business day.'
+                      : `Your email app should open with your message ready — just hit send. If it didn't open, email us at ${site.emails[0]} or message us on WhatsApp.`}
                   </p>
                   <button
-                    onClick={() => { setStatus('idle'); setForm({ name: '', email: '', company: '', message: '' }); }}
+                    type="button"
+                    onClick={() => { setStatus('idle'); setForm(emptyForm); }}
                     className="mt-6 px-5 py-2.5 rounded-xl border border-white/10 bg-white/[0.05] text-sm font-semibold text-slate-300 hover:text-white transition-all"
                   >
                     Send Another Message
@@ -187,34 +212,34 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <Field label="Full Name *" error={errors.name}>
+                    <Field label="Full Name *" htmlFor="contact-name" error={errors.name}>
                       <input
-                        name="name" type="text" placeholder="John Smith"
+                        id="contact-name" name="name" aria-invalid={!!errors.name} type="text" placeholder="John Smith"
                         value={form.name} onChange={handleChange}
                         className={inputCls(errors.name)}
                         autoComplete="name"
                       />
                     </Field>
-                    <Field label="Email Address *" error={errors.email}>
+                    <Field label="Email Address *" htmlFor="contact-email" error={errors.email}>
                       <input
-                        name="email" type="email" placeholder="you@company.com"
+                        id="contact-email" name="email" aria-invalid={!!errors.email} type="email" placeholder="you@company.com"
                         value={form.email} onChange={handleChange}
                         className={inputCls(errors.email)}
                         autoComplete="email"
                       />
                     </Field>
                   </div>
-                  <Field label="Company (optional)" error={errors.company}>
+                  <Field label="Company (optional)" htmlFor="contact-company" error={errors.company}>
                     <input
-                      name="company" type="text" placeholder="Acme Corp"
+                      id="contact-company" name="company" aria-invalid={!!errors.company} type="text" placeholder="Acme Corp"
                       value={form.company} onChange={handleChange}
                       className={inputCls(errors.company)}
                       autoComplete="organization"
                     />
                   </Field>
-                  <Field label="Tell Us About Your Project *" error={errors.message}>
+                  <Field label="Tell Us About Your Project *" htmlFor="contact-message" error={errors.message}>
                     <textarea
-                      name="message" rows={5}
+                      id="contact-message" name="message" aria-invalid={!!errors.message} rows={5}
                       placeholder="What are you building? What's your timeline and budget?"
                       value={form.message} onChange={handleChange}
                       className={`${inputCls(errors.message)} resize-none`}
@@ -247,9 +272,15 @@ export default function Contact() {
                     </span>
                   </button>
 
-                  <p className="text-center text-xs text-slate-600">
-                    No spam. No commitment. We'll respond within 24 hours.
-                  </p>
+                  {status === 'error' ? (
+                    <p role="alert" className="text-center text-xs text-rose-400">
+                      Something went wrong sending your message. Please email {site.emails[0]} or message us on WhatsApp.
+                    </p>
+                  ) : (
+                    <p className="text-center text-xs text-slate-500">
+                      No spam. No commitment. We'll respond within one business day.
+                    </p>
+                  )}
                 </form>
               )}
             </div>
@@ -286,32 +317,47 @@ export default function Contact() {
               </div>
             ))}
 
-            {/* Availability */}
-          
-
-            {/* Social links */}
-            <div className="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.03]">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.1em] mb-3">Follow Our Work</p>
-              <div className="flex gap-3">
-                {[
-                  { label: 'GitHub',   path: 'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z' },
-                  { label: 'LinkedIn', path: 'M6.5 8.5h-3v10h3v-10zM5 5.5a1.7 1.7 0 100 3.4A1.7 1.7 0 005 5.5zM20.5 13c0-2.7-1.4-4.1-3.5-4.1-1.6 0-2.3.9-2.7 1.6v-1.4h-3v10h3v-5.6c0-1.5.3-3 2.1-3 1.8 0 1.8 1.7 1.8 3.1v5.5h3.3V13z' },
-                  { label: 'Twitter/X', path: 'M5 4h3.6l4 5.4L17.3 4H20l-6 7.3L20.6 20H17l-4.5-6-4.7 6H5.3l6.4-8.1L5 4z' },
-                  { label: 'Dribbble', path: 'M12 3a9 9 0 100 18A9 9 0 0012 3zm5.7 5.2a7.4 7.4 0 011.5 4.5 13.1 13.1 0 00-5-.2c-.1-.3-.2-.5-.3-.8a16.1 16.1 0 003.8-3.5zm-1.5-1.5a14.2 14.2 0 01-3.4 3.2 29.2 29.2 0 00-2.3-3.9 7.4 7.4 0 015.7.7zM8.7 6.7a31.2 31.2 0 012.4 4.1 13.9 13.9 0 01-5.7.8 7.5 7.5 0 013.3-4.9zM5.2 13.2h.3a16.6 16.6 0 006.2-1c.1.2.2.5.3.7a10.6 10.6 0 00-4.5 4.8 7.5 7.5 0 01-2.3-4.5zm2.6 6.1a8.6 8.6 0 014.2-4.4 25.1 25.1 0 011.1 3.9 7.4 7.4 0 01-5.3.5zm7.1-.9a27.4 27.4 0 00-1-3.5 12.2 12.2 0 014.2.3 7.6 7.6 0 01-3.2 3.2z' },
-                ].map((s) => (
-                  <a
-                    key={s.label}
-                    href="#"
-                    aria-label={s.label}
-                    className="w-9 h-9 rounded-xl border border-white/[0.08] bg-white/[0.04] flex items-center justify-center text-slate-500 hover:text-white hover:border-white/20 hover:bg-white/[0.08] transition-all"
-                  >
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                      <path d={s.path} />
-                    </svg>
-                  </a>
-                ))}
+            {/* WhatsApp */}
+            <a
+              href={whatsappUrl()}
+              onClick={() => trackEvent('whatsapp_click', { location: 'contact_section' })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-5 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/[0.06] hover:bg-[#25D366]/[0.12] transition-all duration-200"
+            >
+              <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#25D366] flex items-center justify-center">
+                <svg viewBox="0 0 32 32" className="w-6 h-6 fill-white" aria-hidden="true">
+                  <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.648 4.827 1.781 6.854L2 30l7.336-1.758A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.56 11.56 0 0 1-5.9-1.616l-.422-.252-4.354 1.044 1.067-4.24-.277-.438A11.6 11.6 0 1 1 16 27.6z" />
+                </svg>
               </div>
-            </div>
+              <div>
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.1em] mb-1">Prefer WhatsApp?</p>
+                <p className="text-sm text-slate-200">Chat with us instantly →</p>
+              </div>
+            </a>
+
+            {/* Social links (shown once URLs are set in config/site.ts) */}
+            {socialLinks.length > 0 && (
+              <div className="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.03]">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.1em] mb-3">Follow Our Work</p>
+                <div className="flex gap-3">
+                  {socialLinks.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      className="w-10 h-10 rounded-xl border border-white/[0.08] bg-white/[0.04] flex items-center justify-center text-slate-500 hover:text-white hover:border-white/20 hover:bg-white/[0.08] transition-all"
+                    >
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d={s.path} />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
         </div>
       </div>

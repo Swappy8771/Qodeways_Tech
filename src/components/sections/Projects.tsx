@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-const projects = [
+export const projects = [
   {
+    slug: 'finserve',
     title: 'FinServe Lending Suite',
     description:
       'Reduced loan decision latency by 62% through real-time risk scoring, automated underwriting workflows, and a compliance-ready audit trail.',
@@ -12,6 +14,7 @@ const projects = [
     category: 'Fintech',
   },
   {
+    slug: 'logitrack',
     title: 'LogiTrack Command Center',
     description:
       'Unified 12 global carriers into a single real-time logistics platform with live route optimization and predictive delay modeling.',
@@ -22,6 +25,7 @@ const projects = [
     category: 'Logistics',
   },
   {
+    slug: 'healthhub',
     title: 'HealthHub Patient Portal',
     description:
       'HIPAA-ready healthcare experience platform that increased patient engagement by 3.4x with smart scheduling, telehealth, and AI triage.',
@@ -32,6 +36,7 @@ const projects = [
     category: 'Healthcare',
   },
   {
+    slug: 'eduflow',
     title: 'EduFlow Learning SaaS',
     description:
       'Adaptive learning platform serving 200K+ students with personalized content delivery, instructor analytics, and live collaboration tools.',
@@ -85,15 +90,15 @@ export default function Projects() {
               Real products. Real metrics. Real impact across industries.
             </p>
           </div>
-          <button
-            onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-sm font-semibold text-slate-300 hover:text-white hover:border-white/20 hover:bg-white/[0.08] transition-all"
+          <Link
+            to="/contact"
+            className="flex-shrink-0 self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-sm font-semibold text-slate-300 hover:text-white hover:border-white/20 hover:bg-white/[0.08] transition-all"
           >
             Start a Project
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4-4 4M3 12h18" />
             </svg>
-          </button>
+          </Link>
         </motion.div>
 
         {/* Grid */}
@@ -143,10 +148,13 @@ export default function Projects() {
                 </div>
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <button className="px-5 py-2.5 rounded-xl bg-white text-gray-900 text-sm font-bold hover:bg-slate-100 transition-colors shadow-xl">
+                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <Link
+                    to={`/portfolio#${p.slug}`}
+                    className="px-5 py-2.5 rounded-xl bg-white text-gray-900 text-sm font-bold hover:bg-slate-100 transition-colors shadow-xl"
+                  >
                     View Case Study →
-                  </button>
+                  </Link>
                 </div>
               </div>
 
