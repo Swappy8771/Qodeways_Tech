@@ -14,7 +14,7 @@ interface PageHeroProps {
 /** Banner at the top of inner pages — same visual language as the Home hero, shorter. */
 export default function PageHero({ badge, title, highlight, description, children }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
+    <section className="relative overflow-hidden pt-32 pb-12 lg:pt-40 lg:pb-16">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[#070511]" />
         <div className="absolute top-[-30%] left-[-10%] w-[60%] h-[90%] rounded-full bg-[#5e17eb] blur-[120px] opacity-25" />
@@ -27,6 +27,8 @@ export default function PageHero({ badge, title, highlight, description, childre
             backgroundSize: '50px 50px',
           }}
         />
+        {/* Fade into the page so the glow doesn't end in a hard line */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#070511]" />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

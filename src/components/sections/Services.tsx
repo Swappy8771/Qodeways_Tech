@@ -85,9 +85,10 @@ const item = {
   show:   { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 
-export default function Services() {
+/** `afterHero`: tighter top spacing when placed directly under a PageHero. */
+export default function Services({ afterHero = false }: { afterHero?: boolean }) {
   return (
-    <section id="services" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="services" className={`relative overflow-hidden ${afterHero ? 'pt-4 pb-24 lg:pt-6 lg:pb-32' : 'py-24 lg:py-32'}`}>
       {/* Background */}
       <div className="absolute inset-0 bg-[#070511]">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0e0926]/60 to-transparent" />

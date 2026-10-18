@@ -71,7 +71,7 @@ export default function Services() {
       </PageHero>
 
       {/* What we do — same cards as the Home page */}
-      <ServicesGrid />
+      <ServicesGrid afterHero />
 
       {/* Capability detail */}
       <section id="service-details" className="relative py-24 lg:py-32 bg-[#0a0719] scroll-mt-16">
