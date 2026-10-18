@@ -28,7 +28,7 @@ const contactInfo = [
     ),
     label: 'Email Us',
     lines: site.emails.map((email) => ({ text: email, href: `mailto:${email}` })),
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
   },
   {
     icon: (
@@ -38,7 +38,7 @@ const contactInfo = [
     ),
     label: 'Call Us',
     lines: [{ text: site.phone.display, href: `tel:${site.phone.tel}` }],
-    gradient: 'from-[#8439f6] to-[#e311e4]',
+    gradient: 'from-[#7243f4] to-[#e30ce4]',
   },
   {
     icon: (
@@ -49,7 +49,7 @@ const contactInfo = [
     ),
     label: 'Our Office',
     lines: site.address.map((text) => ({ text, href: null })),
-    gradient: 'from-[#5cacd4] to-[#31c8fc]',
+    gradient: 'from-[#1fb2f3] to-[#38d1ff]',
   },
   {
     icon: (
@@ -59,7 +59,7 @@ const contactInfo = [
     ),
     label: 'Work Hours',
     lines: site.hours.map((text) => ({ text, href: null })),
-    gradient: 'from-[#31c8fc] to-[#5cacd4]',
+    gradient: 'from-[#38d1ff] to-[#1fb2f3]',
   },
 ];
 
@@ -95,7 +95,7 @@ const inputCls = (err?: string) =>
   `w-full px-4 py-3 rounded-xl bg-white/[0.04] border text-base sm:text-sm text-white placeholder:text-slate-600 outline-none transition-all duration-200 focus:bg-white/[0.06] ${
     err
       ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-      : 'border-white/[0.08] focus:border-[#5e17eb]/60 focus:ring-2 focus:ring-[#5e17eb]/20'
+      : 'border-white/[0.08] focus:border-[#1a7fe8]/60 focus:ring-2 focus:ring-[#1a7fe8]/20'
   }`;
 
 const emptyForm: FormState = { name: '', email: '', company: '', message: '' };
@@ -142,8 +142,8 @@ export default function Contact({ showHeader = true }: { showHeader?: boolean })
     <section id="contact" className={`relative overflow-hidden ${showHeader ? 'py-24 lg:py-32' : 'pb-24 lg:pb-32'}`}>
       {/* Background */}
       <div className="absolute inset-0 bg-[#070511]">
-        <div className="absolute top-0 left-0 w-[50%] h-[50%] bg-[#5e17eb]/[0.07] blur-3xl rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[40%] h-[40%] bg-[#31c8fc]/[0.05] blur-3xl rounded-full" />
+        <div className="absolute top-0 left-0 w-[50%] h-[50%] bg-[#1a7fe8]/[0.07] blur-3xl rounded-full" />
+        <div className="absolute bottom-0 right-0 w-[40%] h-[40%] bg-[#38d1ff]/[0.05] blur-3xl rounded-full" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,13 +156,13 @@ export default function Contact({ showHeader = true }: { showHeader?: boolean })
           transition={{ duration: 0.7 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#5e17eb]/30 bg-[#5e17eb]/10 text-xs font-semibold text-[#a57af3] tracking-wide mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1a7fe8]/30 bg-[#1a7fe8]/10 text-xs font-semibold text-[#7cc0ff] tracking-wide mb-4">
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
             Get In Touch
           </span>
           <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Let's Build Something{' '}
-            <span className="bg-gradient-to-r from-[#5e17eb] to-[#e311e4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1a7fe8] to-[#e30ce4] bg-clip-text text-transparent">
               Exceptional
             </span>
           </h2>
@@ -188,7 +188,7 @@ export default function Contact({ showHeader = true }: { showHeader?: boolean })
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-center justify-center py-16 text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#5e17eb] to-[#31c8fc] flex items-center justify-center mb-5 shadow-lg shadow-[#5e17eb]/30">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1a7fe8] to-[#38d1ff] flex items-center justify-center mb-5 shadow-lg shadow-[#1a7fe8]/30">
                     <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
@@ -251,7 +251,7 @@ export default function Contact({ showHeader = true }: { showHeader?: boolean })
                     disabled={status === 'sending'}
                     className="group relative w-full py-4 rounded-2xl font-display font-bold text-sm text-white overflow-hidden transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    <span className="absolute inset-0 bg-gradient-to-r from-[#5e17eb] to-[#8439f6] group-hover:from-[#8439f6] group-hover:to-[#e311e4] transition-all duration-400" />
+                    <span className="absolute inset-0 bg-gradient-to-r from-[#1a7fe8] to-[#7243f4] group-hover:from-[#7243f4] group-hover:to-[#e30ce4] transition-all duration-400" />
                     <span className="relative flex items-center justify-center gap-2">
                       {status === 'sending' ? (
                         <>

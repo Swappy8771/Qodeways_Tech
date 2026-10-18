@@ -9,7 +9,7 @@ const features = [
     ),
     title: 'Fast Delivery',
     description: 'Agile sprints, rapid prototyping, and weekly releases. We ship working software in days, not months.',
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
   },
   {
     icon: (
@@ -19,7 +19,7 @@ const features = [
     ),
     title: 'Scalable Architecture',
     description: 'Built for 10x growth from day one. Microservices, event-driven design, and cloud-native infrastructure.',
-    gradient: 'from-[#8439f6] to-[#e311e4]',
+    gradient: 'from-[#7243f4] to-[#e30ce4]',
   },
   {
     icon: (
@@ -29,7 +29,7 @@ const features = [
     ),
     title: 'Secure Systems',
     description: 'Security-first engineering: OWASP compliance, penetration testing, SOC 2-ready infrastructure.',
-    gradient: 'from-[#e311e4] to-[#5e17eb]',
+    gradient: 'from-[#e30ce4] to-[#1a7fe8]',
   },
   {
     icon: (
@@ -39,7 +39,7 @@ const features = [
     ),
     title: 'Expert Team',
     description: 'Senior engineers, designers, and architects — hand-picked talent with 8+ years average experience.',
-    gradient: 'from-[#5cacd4] to-[#31c8fc]',
+    gradient: 'from-[#1fb2f3] to-[#38d1ff]',
   },
   {
     icon: (
@@ -49,7 +49,7 @@ const features = [
     ),
     title: '24/7 Support',
     description: 'Dedicated Slack channel, real-time monitoring, and on-call engineering for zero-downtime operations.',
-    gradient: 'from-[#31c8fc] to-[#8439f6]',
+    gradient: 'from-[#38d1ff] to-[#7243f4]',
   },
   {
     icon: (
@@ -59,7 +59,7 @@ const features = [
     ),
     title: 'Data-Driven Results',
     description: 'Every decision backed by analytics, A/B testing, and product metrics. We measure what matters.',
-    gradient: 'from-[#5e17eb] to-[#31c8fc]',
+    gradient: 'from-[#1a7fe8] to-[#38d1ff]',
   },
 ];
 
@@ -77,8 +77,8 @@ export default function WhyUs() {
     <section id="why-us" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[#0a0719]">
-        <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-[#8439f6]/[0.07] blur-3xl rounded-full" />
-        <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-[#31c8fc]/[0.05] blur-3xl rounded-full" />
+        <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-[#7243f4]/[0.07] blur-3xl rounded-full" />
+        <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-[#38d1ff]/[0.05] blur-3xl rounded-full" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -91,14 +91,14 @@ export default function WhyUs() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#8439f6]/30 bg-[#8439f6]/10 text-xs font-semibold text-[#a57af3] tracking-wide mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#7243f4]/30 bg-[#7243f4]/10 text-xs font-semibold text-[#7cc0ff] tracking-wide mb-6">
               <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
               Why Choose Us
             </span>
 
             <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1]">
               Built Different.{' '}
-              <span className="bg-gradient-to-r from-[#8439f6] to-[#31c8fc] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#7243f4] to-[#38d1ff] bg-clip-text text-transparent">
                 Delivered Better.
               </span>
             </h2>
@@ -111,7 +111,7 @@ export default function WhyUs() {
             <div className="mt-8 space-y-3">
               {['No offshore churn — consistent senior team', 'Weekly demos, full source ownership', 'Post-launch support included in every engagement'].map((point) => (
                 <div key={point} className="flex items-start gap-3">
-                  <div className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-[#5e17eb] to-[#31c8fc] flex items-center justify-center">
+                  <div className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-[#1a7fe8] to-[#38d1ff] flex items-center justify-center">
                     <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
@@ -123,7 +123,7 @@ export default function WhyUs() {
 
             <div className="mt-10 flex items-center gap-4">
               <div className="flex -space-x-3">
-                {['#5e17eb', '#8439f6', '#e311e4', '#5cacd4'].map((color, i) => (
+                {['#1a7fe8', '#7243f4', '#e30ce4', '#1fb2f3'].map((color, i) => (
                   <div
                     key={i}
                     className="w-9 h-9 rounded-full border-2 border-[#0a0719] flex items-center justify-center text-white text-xs font-bold"

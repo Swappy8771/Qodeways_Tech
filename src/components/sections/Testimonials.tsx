@@ -9,7 +9,7 @@ const testimonials = [
     role: 'VP of Product',
     company: 'FinServe Capital',
     initials: 'SC',
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
     rating: 5,
   },
   {
@@ -19,7 +19,7 @@ const testimonials = [
     role: 'CTO',
     company: 'LogiTrack Systems',
     initials: 'MW',
-    gradient: 'from-[#31c8fc] to-[#5cacd4]',
+    gradient: 'from-[#38d1ff] to-[#1fb2f3]',
     rating: 5,
   },
   {
@@ -29,7 +29,7 @@ const testimonials = [
     role: 'Chief Digital Officer',
     company: 'HealthHub Inc.',
     initials: 'PM',
-    gradient: 'from-[#e311e4] to-[#8439f6]',
+    gradient: 'from-[#e30ce4] to-[#7243f4]',
     rating: 5,
   },
   {
@@ -39,7 +39,7 @@ const testimonials = [
     role: 'Founder & CEO',
     company: 'EduFlow Learning',
     initials: 'JO',
-    gradient: 'from-[#8439f6] to-[#31c8fc]',
+    gradient: 'from-[#7243f4] to-[#38d1ff]',
     rating: 5,
   },
 ];
@@ -76,7 +76,7 @@ export default function Testimonials() {
     <section id="testimonials" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[#0a0719]">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[60%] rounded-full bg-[#5e17eb]/[0.08] blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[60%] rounded-full bg-[#1a7fe8]/[0.08] blur-[100px]" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,13 +88,13 @@ export default function Testimonials() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
           className="text-center mb-14"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#5cacd4]/30 bg-[#5cacd4]/10 text-xs font-semibold text-[#6fd8fd] tracking-wide mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1fb2f3]/30 bg-[#1fb2f3]/10 text-xs font-semibold text-[#6fd8fd] tracking-wide mb-4">
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
             Client Stories
           </span>
           <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Words From{' '}
-            <span className="bg-gradient-to-r from-[#5cacd4] to-[#8439f6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1fb2f3] to-[#7243f4] bg-clip-text text-transparent">
               Our Clients
             </span>
           </h2>
@@ -169,7 +169,7 @@ export default function Testimonials() {
                   onClick={() => setPage([i, i > current ? 1 : -1])}
                   className={`transition-all duration-300 rounded-full ${
                     i === current
-                      ? 'w-6 h-2 bg-gradient-to-r from-[#5e17eb] to-[#e311e4]'
+                      ? 'w-6 h-2 bg-gradient-to-r from-[#1a7fe8] to-[#e30ce4]'
                       : 'w-2 h-2 bg-white/20 hover:bg-white/40'
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}

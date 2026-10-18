@@ -8,8 +8,8 @@ export const projects = [
     description:
       'Reduced loan decision latency by 62% through real-time risk scoring, automated underwriting workflows, and a compliance-ready audit trail.',
     tags: ['React', 'Node.js', 'PostgreSQL', 'AWS', 'AI/ML'],
-    gradient: 'from-[#5e17eb] via-[#8439f6] to-[#e311e4]',
-    accent: '#5e17eb',
+    gradient: 'from-[#1a7fe8] via-[#7243f4] to-[#e30ce4]',
+    accent: '#1a7fe8',
     metric: { value: '62%', label: 'Faster Decisions' },
     category: 'Fintech',
   },
@@ -19,8 +19,8 @@ export const projects = [
     description:
       'Unified 12 global carriers into a single real-time logistics platform with live route optimization and predictive delay modeling.',
     tags: ['Next.js', 'GraphQL', 'Redis', 'Kubernetes', 'GCP'],
-    gradient: 'from-[#31c8fc] via-[#5cacd4] to-[#8439f6]',
-    accent: '#31c8fc',
+    gradient: 'from-[#38d1ff] via-[#1fb2f3] to-[#7243f4]',
+    accent: '#38d1ff',
     metric: { value: '12x', label: 'Carrier Unification' },
     category: 'Logistics',
   },
@@ -30,8 +30,8 @@ export const projects = [
     description:
       'HIPAA-ready healthcare experience platform that increased patient engagement by 3.4x with smart scheduling, telehealth, and AI triage.',
     tags: ['React Native', 'Django', 'AWS', 'HIPAA', 'WebRTC'],
-    gradient: 'from-[#e311e4] via-[#8439f6] to-[#5e17eb]',
-    accent: '#e311e4',
+    gradient: 'from-[#e30ce4] via-[#7243f4] to-[#1a7fe8]',
+    accent: '#e30ce4',
     metric: { value: '3.4x', label: 'Engagement Lift' },
     category: 'Healthcare',
   },
@@ -41,8 +41,8 @@ export const projects = [
     description:
       'Adaptive learning platform serving 200K+ students with personalized content delivery, instructor analytics, and live collaboration tools.',
     tags: ['Vue.js', 'Fastify', 'MongoDB', 'Stripe', 'Vercel'],
-    gradient: 'from-[#5cacd4] via-[#31c8fc] to-[#5e17eb]',
-    accent: '#5cacd4',
+    gradient: 'from-[#1fb2f3] via-[#38d1ff] to-[#1a7fe8]',
+    accent: '#1fb2f3',
     metric: { value: '200K+', label: 'Active Learners' },
     category: 'EdTech',
   },
@@ -63,7 +63,7 @@ export default function Projects() {
       {/* Background */}
       <div className="absolute inset-0 bg-[#070511]">
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0719]/50 to-transparent" />
-        <div className="absolute bottom-0 right-0 w-[60%] h-[50%] bg-[#e311e4]/[0.04] blur-3xl rounded-full" />
+        <div className="absolute bottom-0 right-0 w-[60%] h-[50%] bg-[#e30ce4]/[0.04] blur-3xl rounded-full" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,13 +76,13 @@ export default function Projects() {
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14"
         >
           <div>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e311e4]/30 bg-[#e311e4]/10 text-xs font-semibold text-[#f05ef1] tracking-wide mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e30ce4]/30 bg-[#e30ce4]/10 text-xs font-semibold text-[#f05ef1] tracking-wide mb-4">
               <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
               Our Work
             </span>
             <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
               Proof in{' '}
-              <span className="bg-gradient-to-r from-[#e311e4] to-[#31c8fc] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#e30ce4] to-[#38d1ff] bg-clip-text text-transparent">
                 Production
               </span>
             </h2>

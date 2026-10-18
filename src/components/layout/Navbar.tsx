@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navLinks, site } from '../../config/site';
+import logo from '../../app/qd-logo.png';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -36,17 +37,17 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-18">
+        <div className="flex items-center justify-between h-16 lg:h-20">
 
           {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-3 focus-visible:outline-none" aria-label={`${site.name} home`}>
-            <span className="relative grid h-10 w-10 place-items-center rounded-xl overflow-hidden flex-shrink-0">
-              <span className="absolute inset-0 bg-gradient-to-br from-[#5e17eb] via-[#8439f6] to-[#e311e4]" />
-              <span className="relative z-10 text-base font-black tracking-tighter text-white">Q</span>
-            </span>
-            <span className="hidden sm:block font-display font-bold text-sm tracking-wide bg-gradient-to-r from-white via-purple-200 to-fuchsia-300 bg-clip-text text-transparent">
-              {site.name}
-            </span>
+          <Link to="/" className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7fe8]/60">
+            <img
+              src={logo}
+              alt={site.name}
+              width={439}
+              height={191}
+              className="h-12 lg:h-[68px] w-auto"
+            />
           </Link>
 
           {/* ── Desktop nav ── */}
@@ -57,7 +58,7 @@ export default function Navbar() {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e17eb]/50 ${
+                  `relative px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7fe8]/50 ${
                     isActive ? 'text-white' : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
                   }`
                 }
@@ -88,9 +89,9 @@ export default function Navbar() {
             </a>
             <Link
               to="/contact"
-              className="relative px-5 py-2.5 text-xs font-bold uppercase tracking-[0.15em] rounded-xl overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e17eb]/60"
+              className="relative px-5 py-2.5 text-xs font-bold uppercase tracking-[0.15em] rounded-xl overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a7fe8]/60"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-[#5e17eb] to-[#8439f6] transition-all duration-300 group-hover:from-[#8439f6] group-hover:to-[#e311e4]" />
+              <span className="absolute inset-0 bg-gradient-to-r from-[#1a7fe8] to-[#7243f4] transition-all duration-300 group-hover:from-[#7243f4] group-hover:to-[#e30ce4]" />
               <span className="relative text-white">Get Started</span>
             </Link>
           </div>
@@ -171,7 +172,7 @@ export default function Navbar() {
                 <Link
                   to="/contact"
                   onClick={() => setMenuOpen(false)}
-                  className="py-3 rounded-xl text-center text-sm font-bold uppercase tracking-[0.15em] text-white bg-gradient-to-r from-[#5e17eb] to-[#8439f6]"
+                  className="py-3 rounded-xl text-center text-sm font-bold uppercase tracking-[0.15em] text-white bg-gradient-to-r from-[#1a7fe8] to-[#7243f4]"
                 >
                   Get Started
                 </Link>

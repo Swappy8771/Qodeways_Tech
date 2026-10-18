@@ -18,8 +18,8 @@ const stats = [
 const DashboardMockup = () => (
   <div className="relative w-full max-w-[480px] mx-auto">
     {/* Glow blobs behind mockup */}
-    <div className="absolute -inset-8 rounded-3xl bg-[#5e17eb]/20 blur-3xl" />
-    <div className="absolute -inset-8 translate-x-6 translate-y-4 rounded-3xl bg-[#e311e4]/15 blur-3xl" />
+    <div className="absolute -inset-8 rounded-3xl bg-[#1a7fe8]/20 blur-3xl" />
+    <div className="absolute -inset-8 translate-x-6 translate-y-4 rounded-3xl bg-[#e30ce4]/15 blur-3xl" />
 
     <motion.div
       animate={{ y: [0, -10, 0] }}
@@ -28,9 +28,9 @@ const DashboardMockup = () => (
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.08] bg-white/[0.03]">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#e311e4]/80" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#8439f6]/80" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#31c8fc]/80" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#e30ce4]/80" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#7243f4]/80" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#38d1ff]/80" />
         <span className="flex-1 mx-3 h-5 rounded-md bg-white/[0.06] flex items-center px-2">
           <span className="text-[10px] text-slate-500 font-mono">dashboard.qodeways.io</span>
         </span>
@@ -40,9 +40,9 @@ const DashboardMockup = () => (
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-2">
           {[
-            { label: 'Revenue',   value: '$2.4M',  change: '+18%', color: 'from-[#5e17eb] to-[#8439f6]' },
-            { label: 'Users',     value: '8.2K',   change: '+24%', color: 'from-[#8439f6] to-[#e311e4]' },
-            { label: 'Uptime',    value: '99.9%',  change: '+0.1%',color: 'from-[#5cacd4] to-[#31c8fc]' },
+            { label: 'Revenue',   value: '$2.4M',  change: '+18%', color: 'from-[#1a7fe8] to-[#7243f4]' },
+            { label: 'Users',     value: '8.2K',   change: '+24%', color: 'from-[#7243f4] to-[#e30ce4]' },
+            { label: 'Uptime',    value: '99.9%',  change: '+0.1%',color: 'from-[#1fb2f3] to-[#38d1ff]' },
           ].map((s) => (
             <div key={s.label} className="rounded-xl p-3 bg-white/[0.04] border border-white/[0.06]">
               <p className="text-[10px] text-slate-500 font-medium">{s.label}</p>
@@ -58,7 +58,7 @@ const DashboardMockup = () => (
         <div className="rounded-xl p-3 bg-white/[0.03] border border-white/[0.06]">
           <div className="flex items-center justify-between mb-2">
             <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Performance</p>
-            <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#5e17eb]/20 text-[#a57af3]">Live</span>
+            <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#1a7fe8]/20 text-[#7cc0ff]">Live</span>
           </div>
           <div className="flex items-end gap-1 h-14">
             {[35, 52, 42, 68, 55, 78, 65, 88, 72, 94, 81, 100].map((h, i) => (
@@ -70,7 +70,7 @@ const DashboardMockup = () => (
                 style={{ height: `${h}%` }}
                 className={`flex-1 rounded-sm origin-bottom ${
                   i === 11
-                    ? 'bg-gradient-to-t from-[#5e17eb] to-[#e311e4]'
+                    ? 'bg-gradient-to-t from-[#1a7fe8] to-[#e30ce4]'
                     : 'bg-white/[0.12]'
                 }`}
               />
@@ -82,8 +82,8 @@ const DashboardMockup = () => (
         <div className="space-y-1.5">
           {[
             { icon: '🚀', text: 'v2.4.0 deployed successfully', time: '2m ago', color: 'text-emerald-400' },
-            { icon: '⚡', text: 'API response time improved 40%', time: '8m ago', color: 'text-[#31c8fc]' },
-            { icon: '🛡️', text: 'Security scan completed — clean', time: '15m ago', color: 'text-[#8439f6]' },
+            { icon: '⚡', text: 'API response time improved 40%', time: '8m ago', color: 'text-[#38d1ff]' },
+            { icon: '🛡️', text: 'Security scan completed — clean', time: '15m ago', color: 'text-[#7243f4]' },
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.05]">
               <span className="text-xs">{item.icon}</span>
@@ -101,14 +101,14 @@ const DashboardMockup = () => (
       transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
       className="absolute -bottom-4 -left-4 flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-white/[0.12] bg-[#0e0926]/90 backdrop-blur-xl shadow-xl"
     >
-      <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#5e17eb] to-[#31c8fc] flex items-center justify-center flex-shrink-0">
+      <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#1a7fe8] to-[#38d1ff] flex items-center justify-center flex-shrink-0">
         <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
         </svg>
       </div>
       <div>
         <p className="text-[10px] font-bold text-white">Client NPS Score</p>
-        <p className="text-[10px] text-[#31c8fc] font-semibold">96 / 100 ★★★★★</p>
+        <p className="text-[10px] text-[#38d1ff] font-semibold">96 / 100 ★★★★★</p>
       </div>
     </motion.div>
 
@@ -133,17 +133,17 @@ export default function Hero() {
         <motion.div
           animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-[-20%] left-[-10%] w-[60%] h-[70%] rounded-full bg-[#5e17eb] blur-[120px] opacity-30"
+          className="absolute top-[-20%] left-[-10%] w-[60%] h-[70%] rounded-full bg-[#1a7fe8] blur-[120px] opacity-30"
         />
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.35, 0.2] }}
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute bottom-[-20%] right-[-5%] w-[50%] h-[60%] rounded-full bg-[#e311e4] blur-[120px] opacity-20"
+          className="absolute bottom-[-20%] right-[-5%] w-[50%] h-[60%] rounded-full bg-[#e30ce4] blur-[120px] opacity-20"
         />
         <motion.div
           animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
           transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
-          className="absolute top-[30%] right-[20%] w-[35%] h-[40%] rounded-full bg-[#31c8fc] blur-[100px] opacity-15"
+          className="absolute top-[30%] right-[20%] w-[35%] h-[40%] rounded-full bg-[#38d1ff] blur-[100px] opacity-15"
         />
         {/* Grid overlay */}
         <div
@@ -154,6 +154,8 @@ export default function Hero() {
             backgroundSize: '50px 50px',
           }}
         />
+        {/* Fade into the next section so the glow doesn't end in a hard line */}
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-[#070511]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16 lg:pt-32 lg:pb-24">
@@ -163,8 +165,8 @@ export default function Hero() {
           <div>
             {/* Badge */}
             <motion.div {...fadeUp(0.1)} className="inline-flex">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#5e17eb]/40 bg-[#5e17eb]/10 text-xs font-semibold text-[#a57af3] tracking-wide">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5e17eb] animate-pulse" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1a7fe8]/40 bg-[#1a7fe8]/10 text-xs font-semibold text-[#7cc0ff] tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1a7fe8] animate-pulse" />
                 Trusted by 120+ Companies Worldwide
               </span>
             </motion.div>
@@ -175,7 +177,7 @@ export default function Hero() {
               className="mt-6 font-display font-black text-4xl sm:text-5xl xl:text-6xl leading-[1.08] tracking-tight text-white"
             >
               Innovate. Build.{' '}
-              <span className="block mt-1 bg-gradient-to-r from-[#5e17eb] via-[#8439f6] to-[#e311e4] bg-clip-text text-transparent">
+              <span className="block mt-1 bg-gradient-to-r from-[#1a7fe8] via-[#7243f4] to-[#e30ce4] bg-clip-text text-transparent">
                 Scale Your Digital
               </span>
               <span className="block">Future.</span>
@@ -196,7 +198,7 @@ export default function Hero() {
                 to="/contact"
                 className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-display font-bold text-sm text-white overflow-hidden transition-transform hover:scale-[1.03] active:scale-[0.97]"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-[#5e17eb] to-[#8439f6] transition-all duration-300 group-hover:from-[#8439f6] group-hover:to-[#e311e4]" />
+                <span className="absolute inset-0 bg-gradient-to-r from-[#1a7fe8] to-[#7243f4] transition-all duration-300 group-hover:from-[#7243f4] group-hover:to-[#e30ce4]" />
                 <span className="relative">Get Started</span>
                 <svg className="relative w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4-4 4M3 12h18" />
@@ -222,7 +224,7 @@ export default function Hero() {
             >
               {stats.map((s) => (
                 <div key={s.label} className="relative">
-                  <div className="absolute -inset-px rounded-xl bg-gradient-to-br from-[#5e17eb]/30 to-[#8439f6]/10 blur-sm" />
+                  <div className="absolute -inset-px rounded-xl bg-gradient-to-br from-[#1a7fe8]/30 to-[#7243f4]/10 blur-sm" />
                   <div className="relative rounded-xl px-3 py-3 border border-white/[0.08] bg-white/[0.03]">
                     <p className="text-2xl font-black font-display bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
                       {s.value}

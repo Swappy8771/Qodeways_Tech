@@ -11,8 +11,8 @@ export const services = [
     title: 'Web Development',
     description:
       'High-performance web apps built with modern frameworks — React, Next.js, Node.js. Pixel-perfect, blazing fast, built to last.',
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
-    glow: 'rgba(94,23,235,0.3)',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
+    glow: 'rgba(26,127,232,0.3)',
   },
   {
     icon: (
@@ -23,8 +23,8 @@ export const services = [
     title: 'Mobile Apps',
     description:
       'Native & cross-platform iOS / Android apps using React Native and Flutter. Delightful UX from day one.',
-    gradient: 'from-[#8439f6] to-[#e311e4]',
-    glow: 'rgba(132,57,246,0.3)',
+    gradient: 'from-[#7243f4] to-[#e30ce4]',
+    glow: 'rgba(114,67,244,0.3)',
   },
   {
     icon: (
@@ -35,8 +35,8 @@ export const services = [
     title: 'SaaS Solutions',
     description:
       'End-to-end SaaS product development with subscription billing, multi-tenancy, usage metering, and analytics built in.',
-    gradient: 'from-[#e311e4] to-[#8439f6]',
-    glow: 'rgba(227,17,228,0.3)',
+    gradient: 'from-[#e30ce4] to-[#7243f4]',
+    glow: 'rgba(227,12,228,0.3)',
   },
   {
     icon: (
@@ -47,8 +47,8 @@ export const services = [
     title: 'AI Integration',
     description:
       'LLM-powered features, intelligent automation, and machine learning pipelines integrated seamlessly into your product.',
-    gradient: 'from-[#5cacd4] to-[#31c8fc]',
-    glow: 'rgba(49,200,252,0.25)',
+    gradient: 'from-[#1fb2f3] to-[#38d1ff]',
+    glow: 'rgba(56,209,255,0.25)',
   },
   {
     icon: (
@@ -59,8 +59,8 @@ export const services = [
     title: 'Cloud Services',
     description:
       'AWS and Azure architecture, serverless deployments, Kubernetes orchestration, and DevOps pipelines for zero-downtime delivery.',
-    gradient: 'from-[#31c8fc] to-[#5cacd4]',
-    glow: 'rgba(92,172,212,0.25)',
+    gradient: 'from-[#38d1ff] to-[#1fb2f3]',
+    glow: 'rgba(31,178,243,0.25)',
   },
   {
     icon: (
@@ -71,8 +71,8 @@ export const services = [
     title: 'UI/UX Design',
     description:
       'Research-driven design, interactive prototypes, and scalable design systems that convert visitors into loyal customers.',
-    gradient: 'from-[#5e17eb] to-[#31c8fc]',
-    glow: 'rgba(94,23,235,0.25)',
+    gradient: 'from-[#1a7fe8] to-[#38d1ff]',
+    glow: 'rgba(26,127,232,0.25)',
   },
 ];
 
@@ -92,7 +92,7 @@ export default function Services({ afterHero = false }: { afterHero?: boolean })
       {/* Background */}
       <div className="absolute inset-0 bg-[#070511]">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0e0926]/60 to-transparent" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[60%] rounded-full bg-[#5e17eb]/[0.06] blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[60%] rounded-full bg-[#1a7fe8]/[0.06] blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -104,7 +104,7 @@ export default function Services({ afterHero = false }: { afterHero?: boolean })
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#5e17eb]/30 bg-[#5e17eb]/10 text-xs font-semibold text-[#a57af3] tracking-wide mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1a7fe8]/30 bg-[#1a7fe8]/10 text-xs font-semibold text-[#7cc0ff] tracking-wide mb-4">
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 8 8">
               <circle cx="4" cy="4" r="3" />
             </svg>
@@ -112,7 +112,7 @@ export default function Services({ afterHero = false }: { afterHero?: boolean })
           </span>
           <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
             Services Built for{' '}
-            <span className="bg-gradient-to-r from-[#5e17eb] to-[#e311e4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1a7fe8] to-[#e30ce4] bg-clip-text text-transparent">
               Growth
             </span>
           </h2>
@@ -166,7 +166,7 @@ export default function Services({ afterHero = false }: { afterHero?: boolean })
               {/* Arrow */}
               <Link
                 to="/services#service-details"
-                className="relative mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-[#a57af3] transition-all duration-200 group-hover:gap-2"
+                className="relative mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-[#7cc0ff] transition-all duration-200 group-hover:gap-2"
               >
                 Learn more
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

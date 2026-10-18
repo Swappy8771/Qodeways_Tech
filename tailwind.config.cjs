@@ -26,21 +26,21 @@ module.exports = {
       // ── Brand Colors ─────────────────────────────────────────────────────
       colors: {
         brand: {
-          purple: '#5e17eb',
-          pink:   '#e311e4',
-          blue:   '#5cacd4',
-          sky:    '#31c8fc',
-          violet: '#8439f6',
+          purple: '#1a7fe8',
+          pink:   '#e30ce4',
+          blue:   '#1fb2f3',
+          sky:    '#38d1ff',
+          violet: '#7243f4',
         },
 
         primary: {
-          DEFAULT: '#5e17eb',
+          DEFAULT: '#1a7fe8',
           50:  '#f2ecfd',
           100: '#e2d3fb',
           200: '#c4a7f7',
-          300: '#a57af3',
+          300: '#7cc0ff',
           400: '#8752f0',
-          500: '#5e17eb',
+          500: '#1a7fe8',
           600: '#4e12c8',
           700: '#3d0ea0',
           800: '#2d0a78',
@@ -48,13 +48,13 @@ module.exports = {
         },
 
         secondary: {
-          DEFAULT: '#8439f6',
+          DEFAULT: '#7243f4',
           50:  '#f3ecfe',
           100: '#e3d1fd',
           200: '#c6a3fb',
           300: '#aa75f9',
           400: '#9757f7',
-          500: '#8439f6',
+          500: '#7243f4',
           600: '#6d2fd2',
           700: '#5523ae',
           800: '#3e198a',
@@ -62,13 +62,13 @@ module.exports = {
         },
 
         accent: {
-          pink:   '#e311e4',
+          pink:   '#e30ce4',
           'pink-light': '#f05ef1',
           'pink-dark':  '#b80dbb',
-          sky:    '#31c8fc',
+          sky:    '#38d1ff',
           'sky-light':  '#6fd8fd',
           'sky-dark':   '#0ab8f0',
-          blue:   '#5cacd4',
+          blue:   '#1fb2f3',
           'blue-light': '#85c3e0',
           'blue-dark':  '#3990bc',
         },
@@ -126,25 +126,25 @@ module.exports = {
       // ── Shadows ───────────────────────────────────────────────────────────
       boxShadow: {
         xs:           '0 1px 2px 0 rgb(0 0 0 / 0.04)',
-        glow:         '0 0 20px 4px rgb(94 23 235 / 0.30)',
-        'glow-pink':  '0 0 20px 4px rgb(227 17 228 / 0.30)',
-        'glow-sky':   '0 0 20px 4px rgb(49 200 252 / 0.30)',
+        glow:         '0 0 20px 4px rgb(26 127 232 / 0.30)',
+        'glow-pink':  '0 0 20px 4px rgb(227 12 228 / 0.30)',
+        'glow-sky':   '0 0 20px 4px rgb(56 209 255 / 0.30)',
         card:         '0 2px 8px 0 rgb(0 0 0 / 0.06), 0 0 1px 0 rgb(0 0 0 / 0.06)',
-        'card-hover': '0 8px 24px 0 rgb(94 23 235 / 0.12), 0 0 1px 0 rgb(0 0 0 / 0.06)',
+        'card-hover': '0 8px 24px 0 rgb(26 127 232 / 0.12), 0 0 1px 0 rgb(0 0 0 / 0.06)',
       },
 
       // ── Gradients ─────────────────────────────────────────────────────────
       backgroundImage: {
-        'gradient-primary':     'linear-gradient(135deg, #5e17eb 0%, #8439f6 100%)',
-        'gradient-hero':        'linear-gradient(135deg, #5e17eb 0%, #e311e4 100%)',
-        'gradient-sky':         'linear-gradient(135deg, #5cacd4 0%, #31c8fc 100%)',
-        'gradient-spectrum':    'linear-gradient(135deg, #5e17eb 0%, #8439f6 30%, #e311e4 60%, #31c8fc 100%)',
+        'gradient-primary':     'linear-gradient(135deg, #1a7fe8 0%, #7243f4 100%)',
+        'gradient-hero':        'linear-gradient(135deg, #1a7fe8 0%, #e30ce4 100%)',
+        'gradient-sky':         'linear-gradient(135deg, #1fb2f3 0%, #38d1ff 100%)',
+        'gradient-spectrum':    'linear-gradient(135deg, #1a7fe8 0%, #7243f4 30%, #e30ce4 60%, #38d1ff 100%)',
         'gradient-surface':     'linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%)',
         'gradient-surface-dark':'linear-gradient(180deg, #0d0a1a 0%, #13102a 100%)',
-        'gradient-mesh':        'radial-gradient(at 20% 25%, rgb(94 23 235 / 0.20) 0px, transparent 50%), radial-gradient(at 80% 0%, rgb(227 17 228 / 0.20) 0px, transparent 50%), radial-gradient(at 60% 80%, rgb(49 200 252 / 0.15) 0px, transparent 50%)',
-        'gradient-animate':     'linear-gradient(270deg, #5e17eb, #8439f6, #e311e4, #31c8fc, #5cacd4)',
-        'gradient-card':        'linear-gradient(135deg, rgb(94 23 235 / 0.06) 0%, rgb(132 57 246 / 0.06) 100%)',
-        'gradient-card-dark':   'linear-gradient(135deg, rgb(94 23 235 / 0.15) 0%, rgb(132 57 246 / 0.10) 100%)',
+        'gradient-mesh':        'radial-gradient(at 20% 25%, rgb(26 127 232 / 0.20) 0px, transparent 50%), radial-gradient(at 80% 0%, rgb(227 12 228 / 0.20) 0px, transparent 50%), radial-gradient(at 60% 80%, rgb(56 209 255 / 0.15) 0px, transparent 50%)',
+        'gradient-animate':     'linear-gradient(270deg, #1a7fe8, #7243f4, #e30ce4, #38d1ff, #1fb2f3)',
+        'gradient-card':        'linear-gradient(135deg, rgb(26 127 232 / 0.06) 0%, rgb(114 67 244 / 0.06) 100%)',
+        'gradient-card-dark':   'linear-gradient(135deg, rgb(26 127 232 / 0.15) 0%, rgb(114 67 244 / 0.10) 100%)',
         'shimmer-gradient':     'linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.40) 50%, transparent 100%)',
       },
 
@@ -188,8 +188,8 @@ module.exports = {
           '50%':      { transform: 'translateY(-8px)' },
         },
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 10px 2px rgb(94 23 235 / 0.20)' },
-          '50%':      { boxShadow: '0 0 28px 6px rgb(94 23 235 / 0.45)' },
+          '0%, 100%': { boxShadow: '0 0 10px 2px rgb(26 127 232 / 0.20)' },
+          '50%':      { boxShadow: '0 0 28px 6px rgb(26 127 232 / 0.45)' },
         },
         'shimmer': {
           '0%':   { backgroundPosition: '-1000px 0' },

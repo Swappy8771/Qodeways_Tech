@@ -15,7 +15,7 @@ const capabilities = [
       'API architecture, scalability, and performance tuning',
       'Frontend engineering with React and modern UI systems',
     ],
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
   },
   {
     title: 'Cloud & DevOps',
@@ -24,7 +24,7 @@ const capabilities = [
       'Infrastructure as code and CI/CD automation',
       'Observability, uptime SLAs, and incident response playbooks',
     ],
-    gradient: 'from-[#31c8fc] to-[#5cacd4]',
+    gradient: 'from-[#38d1ff] to-[#1fb2f3]',
   },
   {
     title: 'UX & Digital Experience',
@@ -33,7 +33,7 @@ const capabilities = [
       'Rapid prototyping and usability validation',
       'Conversion-focused journeys and accessibility',
     ],
-    gradient: 'from-[#e311e4] to-[#8439f6]',
+    gradient: 'from-[#e30ce4] to-[#7243f4]',
   },
   {
     title: 'Data & AI Enablement',
@@ -42,7 +42,7 @@ const capabilities = [
       'ETL pipelines and data warehouse modeling',
       'AI-assisted workflows, copilots, and search',
     ],
-    gradient: 'from-[#8439f6] to-[#31c8fc]',
+    gradient: 'from-[#7243f4] to-[#38d1ff]',
   },
 ];
 
@@ -97,7 +97,7 @@ export default function Services() {
                 <ul className="mt-4 space-y-3">
                   {c.items.map((item) => (
                     <li key={item} className="flex gap-3 text-sm text-slate-400 leading-relaxed">
-                      <svg className="mt-0.5 w-4 h-4 flex-shrink-0 text-[#31c8fc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <svg className="mt-0.5 w-4 h-4 flex-shrink-0 text-[#38d1ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                       {item}
@@ -124,7 +124,7 @@ export default function Services() {
                 transition={{ duration: 0.6, ease, delay: i * 0.08 }}
                 className="relative rounded-2xl border border-white/[0.07] bg-white/[0.03] p-6"
               >
-                <p className="font-display font-black text-4xl bg-gradient-to-r from-[#5e17eb] to-[#e311e4] bg-clip-text text-transparent">{p.step}</p>
+                <p className="font-display font-black text-4xl bg-gradient-to-r from-[#1a7fe8] to-[#e30ce4] bg-clip-text text-transparent">{p.step}</p>
                 <h3 className="mt-3 font-display font-bold text-lg text-white">{p.title}</h3>
                 <p className="mt-2 text-sm text-slate-400 leading-relaxed">{p.body}</p>
               </motion.div>

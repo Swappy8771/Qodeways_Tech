@@ -84,7 +84,7 @@ export default function Portfolio() {
                       ['Outcome', cs.outcome],
                     ] as const).map(([label, text]) => (
                       <div key={label} className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-4">
-                        <dt className="text-xs font-bold uppercase tracking-[0.12em] text-[#a57af3]">{label}</dt>
+                        <dt className="text-xs font-bold uppercase tracking-[0.12em] text-[#7cc0ff]">{label}</dt>
                         <dd className="mt-2 text-sm text-slate-300 leading-relaxed">{text}</dd>
                       </div>
                     ))}

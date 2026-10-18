@@ -10,17 +10,17 @@ const pillars = [
   {
     title: 'Mission',
     body: 'Empower ambitious teams to launch resilient, human-centered software with confidence.',
-    gradient: 'from-[#5e17eb] to-[#8439f6]',
+    gradient: 'from-[#1a7fe8] to-[#7243f4]',
   },
   {
     title: 'Vision',
     body: 'Be the most trusted engineering partner for digital leaders across industries.',
-    gradient: 'from-[#8439f6] to-[#e311e4]',
+    gradient: 'from-[#7243f4] to-[#e30ce4]',
   },
   {
     title: 'Values',
     body: 'Transparency, craftsmanship, and a bias for measurable outcomes in everything we ship.',
-    gradient: 'from-[#5cacd4] to-[#31c8fc]',
+    gradient: 'from-[#1fb2f3] to-[#38d1ff]',
   },
 ];
 
@@ -32,10 +32,10 @@ const stats = [
 ];
 
 const leadership = [
-  { name: 'Aarav Mehta', role: 'Founder & Product Strategy', initials: 'AM', gradient: 'from-[#5e17eb] to-[#8439f6]' },
-  { name: 'Nisha Rao',   role: 'Head of Engineering',        initials: 'NR', gradient: 'from-[#8439f6] to-[#e311e4]' },
-  { name: 'Samir Khan',  role: 'Cloud & DevOps Lead',        initials: 'SK', gradient: 'from-[#5cacd4] to-[#31c8fc]' },
-  { name: 'Elena Park',  role: 'Experience Design Lead',     initials: 'EP', gradient: 'from-[#e311e4] to-[#5e17eb]' },
+  { name: 'Aarav Mehta', role: 'Founder & Product Strategy', initials: 'AM', gradient: 'from-[#1a7fe8] to-[#7243f4]' },
+  { name: 'Nisha Rao',   role: 'Head of Engineering',        initials: 'NR', gradient: 'from-[#7243f4] to-[#e30ce4]' },
+  { name: 'Samir Khan',  role: 'Cloud & DevOps Lead',        initials: 'SK', gradient: 'from-[#1fb2f3] to-[#38d1ff]' },
+  { name: 'Elena Park',  role: 'Experience Design Lead',     initials: 'EP', gradient: 'from-[#e30ce4] to-[#1a7fe8]' },
 ];
 
 export default function About() {

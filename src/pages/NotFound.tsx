@@ -11,8 +11,8 @@ export default function NotFound() {
   return (
     <section className="relative overflow-hidden min-h-[80vh] flex items-center pt-32 pb-24">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-20%] left-[10%] w-[50%] h-[70%] rounded-full bg-[#5e17eb] blur-[120px] opacity-20" />
-        <div className="absolute bottom-[-20%] right-[5%] w-[40%] h-[60%] rounded-full bg-[#e311e4] blur-[120px] opacity-15" />
+        <div className="absolute top-[-20%] left-[10%] w-[50%] h-[70%] rounded-full bg-[#1a7fe8] blur-[120px] opacity-20" />
+        <div className="absolute bottom-[-20%] right-[5%] w-[40%] h-[60%] rounded-full bg-[#e30ce4] blur-[120px] opacity-15" />
       </div>
 
       <motion.div
@@ -21,7 +21,7 @@ export default function NotFound() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center"
       >
-        <p className="font-display font-black text-8xl sm:text-9xl bg-gradient-to-r from-[#5e17eb] via-[#8439f6] to-[#e311e4] bg-clip-text text-transparent">
+        <p className="font-display font-black text-8xl sm:text-9xl bg-gradient-to-r from-[#1a7fe8] via-[#7243f4] to-[#e30ce4] bg-clip-text text-transparent">
           404
         </p>
         <h1 className="mt-4 font-display font-black text-3xl sm:text-4xl text-white tracking-tight">

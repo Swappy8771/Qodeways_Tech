@@ -65,11 +65,11 @@ export const DesignSystem = () => {
         <Section title="Color Palette">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {[
-              { label: 'Primary',   color: '#5e17eb', cls: 'bg-[#5e17eb]' },
-              { label: 'Violet',    color: '#8439f6', cls: 'bg-[#8439f6]' },
-              { label: 'Pink',      color: '#e311e4', cls: 'bg-[#e311e4]' },
-              { label: 'Blue',      color: '#5cacd4', cls: 'bg-[#5cacd4]' },
-              { label: 'Sky',       color: '#31c8fc', cls: 'bg-[#31c8fc]' },
+              { label: 'Primary',   color: '#1a7fe8', cls: 'bg-[#1a7fe8]' },
+              { label: 'Violet',    color: '#7243f4', cls: 'bg-[#7243f4]' },
+              { label: 'Pink',      color: '#e30ce4', cls: 'bg-[#e30ce4]' },
+              { label: 'Blue',      color: '#1fb2f3', cls: 'bg-[#1fb2f3]' },
+              { label: 'Sky',       color: '#38d1ff', cls: 'bg-[#38d1ff]' },
             ].map(({ label, color, cls }) => (
               <div key={color} className="card p-4 text-center">
                 <div className={`${cls} h-14 rounded-xl mb-3 shadow-sm`} />

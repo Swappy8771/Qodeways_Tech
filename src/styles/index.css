@@ -1,6 +1,6 @@
 /* ============================================================
    GLOBAL STYLES — IT Services SaaS Design System
-   Brand: #5e17eb · #8439f6 · #e311e4 · #5cacd4 · #31c8fc
+   Brand: #1a7fe8 · #7243f4 · #e30ce4 · #1fb2f3 · #38d1ff
 
    Fonts loaded via <link> in index.html (faster than @import):
      Inter   — base UI font  (body, inputs, nav, paragraphs)
@@ -29,11 +29,11 @@
     --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
 
     /* ── Brand palette ──────────────────────────────────── */
-    --color-primary:   #5e17eb;
-    --color-secondary: #8439f6;
-    --color-pink:      #e311e4;
-    --color-blue:      #5cacd4;
-    --color-sky:       #31c8fc;
+    --color-primary:   #1a7fe8;
+    --color-secondary: #7243f4;
+    --color-pink:      #e30ce4;
+    --color-blue:      #1fb2f3;
+    --color-sky:       #38d1ff;
 
     /* ── Semantic surface tokens ────────────────────────── */
     --bg-base:   #ffffff;
@@ -49,12 +49,12 @@
     --border-muted: #f0eeff;
 
     /* ── Focus ring ─────────────────────────────────────── */
-    --focus-ring: 0 0 0 3px rgb(94 23 235 / 0.25);
+    --focus-ring: 0 0 0 3px rgb(26 127 232 / 0.25);
 
     /* ── Scrollbar ──────────────────────────────────────── */
     --scrollbar-track: #f0eeff;
     --scrollbar-thumb: #c4a7f7;
-    --scrollbar-hover: #8439f6;
+    --scrollbar-hover: #7243f4;
   }
 
   /* ── Dark mode overrides ──────────────────────────────── */
@@ -73,7 +73,7 @@
     --border-color: #2d2650;
     --border-muted: #1e1a3a;
 
-    --focus-ring: 0 0 0 3px rgb(132 57 246 / 0.35);
+    --focus-ring: 0 0 0 3px rgb(114 67 244 / 0.35);
 
     --scrollbar-track: #13102a;
     --scrollbar-thumb: #3d2a70;
@@ -196,7 +196,7 @@
 
   /* ── Selection ───────────────────────────────────────── */
   ::selection {
-    background-color: rgb(94 23 235 / 0.20);
+    background-color: rgb(26 127 232 / 0.20);
     color: var(--text-primary);
   }
 
@@ -319,10 +319,10 @@
 
   .card-gradient {
     @apply card;
-    background-image: linear-gradient(135deg, rgb(94 23 235 / 0.06) 0%, rgb(132 57 246 / 0.06) 100%);
+    background-image: linear-gradient(135deg, rgb(26 127 232 / 0.06) 0%, rgb(114 67 244 / 0.06) 100%);
   }
   .dark .card-gradient {
-    background-image: linear-gradient(135deg, rgb(94 23 235 / 0.15) 0%, rgb(132 57 246 / 0.10) 100%);
+    background-image: linear-gradient(135deg, rgb(26 127 232 / 0.15) 0%, rgb(114 67 244 / 0.10) 100%);
   }
 
   .card-glass {
@@ -399,8 +399,8 @@
   }
   .badge-primary  { @apply badge bg-primary-100  text-primary-700  dark:bg-primary-900/40   dark:text-primary-300; }
   .badge-secondary{ @apply badge bg-secondary-100 text-secondary-700 dark:bg-secondary-900/40 dark:text-secondary-300; }
-  .badge-sky      { @apply badge text-[#0ab8f0]  dark:text-[#6fd8fd];  background-color: rgb(49 200 252 / 0.12); }
-  .badge-pink     { @apply badge text-[#b80dbb]  dark:text-[#f05ef1];  background-color: rgb(227 17 228 / 0.10); }
+  .badge-sky      { @apply badge text-[#0ab8f0]  dark:text-[#6fd8fd];  background-color: rgb(56 209 255 / 0.12); }
+  .badge-pink     { @apply badge text-[#b80dbb]  dark:text-[#f05ef1];  background-color: rgb(227 12 228 / 0.10); }
   .badge-gradient { @apply badge text-white bg-gradient-primary; }
 
   /* ── Layout / Sections ─────────────────────────────────── */
@@ -429,7 +429,7 @@
   }
   .divider-gradient {
     @apply w-full h-px my-6 border-0;
-    background: linear-gradient(90deg, transparent, #5e17eb, #e311e4, transparent);
+    background: linear-gradient(90deg, transparent, #1a7fe8, #e30ce4, transparent);
   }
 
   /* ── Pill ──────────────────────────────────────────────── */
@@ -449,10 +449,10 @@
     @apply text-sm font-medium transition-colors duration-200;
     color: var(--text-secondary);
   }
-  .nav-link:hover         { color: #5e17eb; }
-  .nav-link-active        { @apply nav-link; color: #5e17eb; }
-  .dark .nav-link:hover   { color: #a57af3; }
-  .dark .nav-link-active  { color: #a57af3; }
+  .nav-link:hover         { color: #1a7fe8; }
+  .nav-link-active        { @apply nav-link; color: #1a7fe8; }
+  .dark .nav-link:hover   { color: #7cc0ff; }
+  .dark .nav-link-active  { color: #7cc0ff; }
 
   /* ── Tooltip ───────────────────────────────────────────── */
   .tooltip {
@@ -481,7 +481,7 @@
   /* ── Gradient border wrapper ───────────────────────────── */
   .gradient-border {
     @apply relative rounded-2xl p-[1px];
-    background: linear-gradient(135deg, #5e17eb, #8439f6, #e311e4, #31c8fc);
+    background: linear-gradient(135deg, #1a7fe8, #7243f4, #e30ce4, #38d1ff);
   }
   .gradient-border > * {
     @apply bg-white dark:bg-surface-dark;
@@ -511,15 +511,15 @@
     content: '';
     @apply absolute inset-0 pointer-events-none;
     background:
-      radial-gradient(ellipse 80% 60% at 50% -10%, rgb(94 23 235 / 0.18)  0%, transparent 60%),
-      radial-gradient(ellipse 60% 40% at 90% 50%,  rgb(227 17 228 / 0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 10% 80%,  rgb(49 200 252 / 0.10) 0%, transparent 60%);
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgb(26 127 232 / 0.18)  0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 50%,  rgb(227 12 228 / 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%,  rgb(56 209 255 / 0.10) 0%, transparent 60%);
   }
 
   /* ── Animated gradient banner ──────────────────────────── */
   .gradient-banner {
     @apply text-white font-semibold;
-    background: linear-gradient(270deg, #5e17eb, #8439f6, #e311e4, #31c8fc, #5cacd4);
+    background: linear-gradient(270deg, #1a7fe8, #7243f4, #e30ce4, #38d1ff, #1fb2f3);
     background-size: 400% 400%;
     animation: gradient-shift 6s ease infinite;
   }
@@ -599,7 +599,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, #5e17eb, #8439f6, #e311e4);
+    background: linear-gradient(135deg, #1a7fe8, #7243f4, #e30ce4);
     z-index: -1;
   }
 }
